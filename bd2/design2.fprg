@@ -1,0 +1,389 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="biy daalt"/>
+        <attribute name="authors" value="NITRO"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-10 05:04:06 AM"/>
+        <attribute name="created" value="TklUUk87TEFQVE9QLTFWS0o2MkFROzIwMjYtMTAtMjg7MDc6Mzc6MTQgUE07MjcyNg=="/>
+        <attribute name="edited" value="TklUUk87TEFQVE9QLTFWS0o2MkFROzIwMjYtMTItMTA7MDU6MDQ6MDYgQU07NDsyODA4"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="n" type="Integer" array="False" size=""/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="j" type="Integer" array="False" size=""/>
+            <declare name="k" type="Integer" array="False" size=""/>
+            <declare name="choice" type="Integer" array="False" size=""/>
+            <declare name="sumCredit" type="Integer" array="False" size=""/>
+            <declare name="failed" type="Integer" array="False" size=""/>
+            <declare name="tCredit" type="Integer" array="False" size=""/>
+            <declare name="sumPoint" type="Real" array="False" size=""/>
+            <declare name="gpa" type="Real" array="False" size=""/>
+            <declare name="tScore" type="Real" array="False" size=""/>
+            <declare name="tPoint" type="Real" array="False" size=""/>
+            <declare name="key" type="String" array="False" size=""/>
+            <declare name="tName" type="String" array="False" size=""/>
+            <declare name="tLetter" type="String" array="False" size=""/>
+            <declare name="Name" type="String" array="True" size="10"/>
+            <declare name="Score" type="Real" array="True" size="10"/>
+            <declare name="Credit" type="Integer" array="True" size="10"/>
+            <declare name="Letter" type="String" array="True" size="10"/>
+            <declare name="Point" type="Real" array="True" size="10"/>
+            <assign variable="n" expression="0"/>
+            <assign variable="choice" expression="-1"/>
+            <while expression="choice != 0">
+                <output expression="&quot;1.&#1053;&#1101;&#1084;&#1101;&#1093; 2.&#1046;&#1072;&#1075;&#1089;&#1072;&#1072;&#1083;&#1090; 3.&#1061;&#1072;&#1081;&#1093; 4.&#1069;&#1088;&#1101;&#1084;&#1073;&#1101;&#1083;&#1101;&#1093; 5.&#1047;&#1072;&#1089;&#1072;&#1093; 6.&#1059;&#1089;&#1090;&#1075;&#1072;&#1093; 7.GPA 0.&#1043;&#1072;&#1088;&#1072;&#1093;&quot;" newline="True"/>
+                <input variable="choice"/>
+                <if expression="choice == 1">
+                    <then>
+                        <if expression="n &lt; 10">
+                            <then>
+                                <output expression="&quot;&#1061;&#1080;&#1095;&#1101;&#1101;&#1083;&#1080;&#1081;&#1085; &#1085;&#1101;&#1088;: &quot;" newline="True"/>
+                                <input variable="Name[n]"/>
+                                <do expression="Score[n] &lt; 0 or Score[n] &gt; 100">
+                                    <output expression="&quot;&#1054;&#1085;&#1086;&#1086; (0-100): &quot;" newline="True"/>
+                                    <input variable="Score[n]"/>
+                                    <if expression="Score[n] &lt; 0 or Score[n] &gt; 100">
+                                        <then>
+                                            <output expression="&quot;&#1041;&#1091;&#1088;&#1091;&#1091;! 0-100 &#1093;&#1086;&#1086;&#1088;&#1086;&#1085;&#1076; &#1086;&#1088;&#1091;&#1091;&#1083;&#1085;&#1072; &#1091;&#1091;.&quot;" newline="True"/>
+                                        </then>
+                                        <else/>
+                                    </if>
+                                </do>
+                                <do expression="Credit[n] &lt; 1 or Credit[n] &gt; 6">
+                                    <output expression="&quot;&#1050;&#1088;&#1077;&#1076;&#1080;&#1090; (1-6): &quot;" newline="True"/>
+                                    <input variable="Credit[n]"/>
+                                    <if expression="Credit[n] &lt; 1 or Credit[n] &gt; 6">
+                                        <then>
+                                            <output expression="&quot;&#1041;&#1091;&#1088;&#1091;&#1091;! 1-6 &#1093;&#1086;&#1086;&#1088;&#1086;&#1085;&#1076; &#1086;&#1088;&#1091;&#1091;&#1083;&#1085;&#1072; &#1091;&#1091;.&quot;" newline="True"/>
+                                        </then>
+                                        <else/>
+                                    </if>
+                                </do>
+                                <assign variable="Point[n]" expression="GradeInfo(Score[n])"/>
+                                <assign variable="Letter[n]" expression="GradeLetter(Score[n])"/>
+                                <assign variable="n" expression="n + 1"/>
+                            </then>
+                            <else>
+                                <output expression="&quot;&#1046;&#1072;&#1075;&#1089;&#1072;&#1072;&#1083;&#1090; &#1076;&#1199;&#1199;&#1088;&#1089;&#1101;&#1085;&quot;" newline="True"/>
+                            </else>
+                        </if>
+                    </then>
+                    <else>
+                        <if expression="choice == 2">
+                            <then>
+                                <if expression="n &gt; 0">
+                                    <then>
+                                        <for variable="i" start="0" end="n-1" direction="inc" step="1">
+                                            <output expression="Name[i] &amp; &quot; | &quot; &amp; Score[i] &amp; &quot; | &quot; &amp; Credit[i] &amp; &quot; | &quot; &amp; Letter[i] &amp; &quot; | &quot; &amp; Point[i]" newline="True"/>
+                                        </for>
+                                    </then>
+                                    <else>
+                                        <output expression="&quot;&#1041;&#1199;&#1088;&#1090;&#1075;&#1101;&#1083; &#1093;&#1086;&#1086;&#1089;&#1086;&#1085;&quot;" newline="True"/>
+                                    </else>
+                                </if>
+                            </then>
+                            <else>
+                                <if expression="choice == 3">
+                                    <then>
+                                        <output expression="&quot;&#1061;&#1080;&#1095;&#1101;&#1101;&#1083;&#1080;&#1081;&#1085; &#1085;&#1101;&#1088;:&quot;" newline="True"/>
+                                        <input variable="key"/>
+                                        <assign variable="k" expression="-1"/>
+                                        <for variable="i" start="0" end="n-1" direction="inc" step="1">
+                                            <if expression="Name[i] == key">
+                                                <then>
+                                                    <assign variable="k" expression="i"/>
+                                                </then>
+                                                <else/>
+                                            </if>
+                                        </for>
+                                        <if expression="k == -1">
+                                            <then>
+                                                <output expression="&quot;&#1054;&#1083;&#1076;&#1089;&#1086;&#1085;&#1075;&#1199;&#1081;&quot;" newline="True"/>
+                                            </then>
+                                            <else>
+                                                <output expression="Name[k] &amp; &quot; | &quot; &amp; Score[k] &amp; &quot; | &quot; &amp; Credit[k] &amp; &quot; | &quot; &amp; Letter[k] &amp; &quot; | &quot; &amp; Point[k]" newline="True"/>
+                                            </else>
+                                        </if>
+                                    </then>
+                                    <else>
+                                        <if expression="choice == 4">
+                                            <then>
+                                                <if expression="n &gt; 1">
+                                                    <then>
+                                                        <for variable="i" start="0" end="n-2" direction="inc" step="1">
+                                                            <for variable="j" start="0" end="n-2" direction="inc" step="1">
+                                                                <if expression="Score[j] &lt; Score[j+1]">
+                                                                    <then>
+                                                                        <assign variable="tName" expression="Name[j]"/>
+                                                                        <assign variable="Name[j]" expression="Name[j+1]"/>
+                                                                        <assign variable="Name[j+1]" expression="tName"/>
+                                                                        <assign variable="tScore" expression="Score[j]"/>
+                                                                        <assign variable="Score[j]" expression="Score[j+1]"/>
+                                                                        <assign variable="Score[j+1]" expression="tScore"/>
+                                                                        <assign variable="tCredit" expression="Credit[j]"/>
+                                                                        <assign variable="Credit[j]" expression="Credit[j+1]"/>
+                                                                        <assign variable="Credit[j+1]" expression="tCredit"/>
+                                                                        <assign variable="tLetter" expression="Letter[j]"/>
+                                                                        <assign variable="Letter[j]" expression="Letter[j+1]"/>
+                                                                        <assign variable="Letter[j+1]" expression="tLetter"/>
+                                                                        <assign variable="tPoint" expression="Point[j]"/>
+                                                                        <assign variable="Point[j]" expression="Point[j+1]"/>
+                                                                        <assign variable="Point[j+1]" expression="tPoint"/>
+                                                                    </then>
+                                                                    <else/>
+                                                                </if>
+                                                            </for>
+                                                        </for>
+                                                    </then>
+                                                    <else/>
+                                                </if>
+                                                <if expression="n &gt; 0">
+                                                    <then>
+                                                        <for variable="i" start="0" end="n-1" direction="inc" step="1">
+                                                            <output expression="Name[i] &amp; &quot; | &quot; &amp; Score[i] &amp; &quot; | &quot; &amp; Credit[i] &amp; &quot; | &quot; &amp; Letter[i] &amp; &quot; | &quot; &amp; Point[i]" newline="True"/>
+                                                        </for>
+                                                    </then>
+                                                    <else>
+                                                        <output expression="&quot;&#1041;&#1199;&#1088;&#1090;&#1075;&#1101;&#1083; &#1093;&#1086;&#1086;&#1089;&#1086;&#1085;&quot;" newline="True"/>
+                                                    </else>
+                                                </if>
+                                            </then>
+                                            <else>
+                                                <if expression="choice == 5">
+                                                    <then>
+                                                        <output expression="&quot;&#1061;&#1080;&#1095;&#1101;&#1101;&#1083;&#1080;&#1081;&#1085; &#1085;&#1101;&#1088;:&quot;" newline="True"/>
+                                                        <input variable="key"/>
+                                                        <assign variable="k" expression="-1"/>
+                                                        <for variable="i" start="0" end="n-1" direction="inc" step="1">
+                                                            <if expression="Name[i] == key">
+                                                                <then>
+                                                                    <assign variable="k" expression="i"/>
+                                                                </then>
+                                                                <else/>
+                                                            </if>
+                                                        </for>
+                                                        <if expression="k == -1">
+                                                            <then>
+                                                                <output expression="&quot;&#1054;&#1083;&#1076;&#1089;&#1086;&#1085;&#1075;&#1199;&#1081;&quot;" newline="True"/>
+                                                            </then>
+                                                            <else>
+                                                                <output expression="&quot;&#1064;&#1080;&#1085;&#1101; &#1086;&#1085;&#1086;&#1086; (0-100):&quot;" newline="True"/>
+                                                                <input variable="Score[k]"/>
+                                                                <while expression="Score[k] &lt; 0 or Score[k] &gt; 100">
+                                                                    <output expression="&quot;&#1041;&#1091;&#1088;&#1091;&#1091;! &#1044;&#1072;&#1093;&#1080;&#1085;:&quot;" newline="True"/>
+                                                                    <input variable="Score[k]"/>
+                                                                </while>
+                                                                <assign variable="Point[k]" expression="GradeInfo(Score[k])"/>
+                                                                <assign variable="Letter[k]" expression="GradeLetter(Score[k])"/>
+                                                            </else>
+                                                        </if>
+                                                    </then>
+                                                    <else>
+                                                        <if expression="choice == 6">
+                                                            <then>
+                                                                <output expression="&quot;&#1061;&#1080;&#1095;&#1101;&#1101;&#1083;&#1080;&#1081;&#1085; &#1085;&#1101;&#1088;:&quot;" newline="True"/>
+                                                                <input variable="key"/>
+                                                                <assign variable="k" expression="-1"/>
+                                                                <for variable="i" start="0" end="n-1" direction="inc" step="1">
+                                                                    <if expression="Name[i] == key">
+                                                                        <then>
+                                                                            <assign variable="k" expression="i"/>
+                                                                        </then>
+                                                                        <else/>
+                                                                    </if>
+                                                                </for>
+                                                                <if expression="k == -1">
+                                                                    <then>
+                                                                        <output expression="&quot;&#1054;&#1083;&#1076;&#1089;&#1086;&#1085;&#1075;&#1199;&#1081;&quot;" newline="True"/>
+                                                                    </then>
+                                                                    <else>
+                                                                        <if expression="k &lt; n - 1">
+                                                                            <then>
+                                                                                <for variable="i" start="k" end="n-2" direction="inc" step="1">
+                                                                                    <assign variable="Name[i]" expression="Name[i+1]"/>
+                                                                                    <assign variable="Score[i]" expression="Score[i+1]"/>
+                                                                                    <assign variable="Credit[i]" expression="Credit[i+1]"/>
+                                                                                    <assign variable="Letter[i]" expression="Letter[i+1]"/>
+                                                                                    <assign variable="Point[i]" expression="Point[i+1]"/>
+                                                                                </for>
+                                                                            </then>
+                                                                            <else/>
+                                                                        </if>
+                                                                        <assign variable="n" expression="n - 1"/>
+                                                                    </else>
+                                                                </if>
+                                                            </then>
+                                                            <else>
+                                                                <if expression="choice == 7">
+                                                                    <then>
+                                                                        <if expression="n &gt; 0">
+                                                                            <then>
+                                                                                <assign variable="sumPoint" expression="0"/>
+                                                                                <assign variable="sumCredit" expression="0"/>
+                                                                                <assign variable="failed" expression="0"/>
+                                                                                <for variable="i" start="0" end="n-1" direction="inc" step="1">
+                                                                                    <assign variable="sumPoint" expression="sumPoint + Point[i] * Credit[i]"/>
+                                                                                    <assign variable="sumCredit" expression="sumCredit + Credit[i]"/>
+                                                                                    <if expression="Letter[i] == &quot;F&quot;">
+                                                                                        <then>
+                                                                                            <assign variable="failed" expression="failed + 1"/>
+                                                                                        </then>
+                                                                                        <else/>
+                                                                                    </if>
+                                                                                </for>
+                                                                                <assign variable="gpa" expression="sumPoint / sumCredit"/>
+                                                                                <output expression="&quot;&#1053;&#1080;&#1081;&#1090; &#1082;&#1088;&#1077;&#1076;&#1080;&#1090;: &quot; &amp; sumCredit" newline="True"/>
+                                                                                <output expression="&quot;GPA: &quot; &amp; Int(gpa * 100 + 0.5) / 100" newline="True"/>
+                                                                                <if expression="gpa &gt;= 3.5 and failed == 0">
+                                                                                    <then>
+                                                                                        <output expression="&quot;&#1054;&#1085;&#1094; &#1089;&#1091;&#1088;&#1072;&#1083;&#1094;&#1072;&#1075;&#1095;&quot;" newline="True"/>
+                                                                                    </then>
+                                                                                    <else>
+                                                                                        <if expression="gpa &gt;= 2.0 and failed == 0">
+                                                                                            <then>
+                                                                                                <output expression="&quot;&#1061;&#1101;&#1074;&#1080;&#1081;&#1085; &#1089;&#1091;&#1088;&#1072;&#1083;&#1094;&#1072;&#1075;&#1095;&quot;" newline="True"/>
+                                                                                            </then>
+                                                                                            <else>
+                                                                                                <output expression="&quot;&#1040;&#1085;&#1093;&#1072;&#1072;&#1088;&#1072;&#1093; &#1096;&#1072;&#1072;&#1088;&#1076;&#1083;&#1072;&#1075;&#1072;&#1090;&#1072;&#1081;&quot;" newline="True"/>
+                                                                                            </else>
+                                                                                        </if>
+                                                                                    </else>
+                                                                                </if>
+                                                                            </then>
+                                                                            <else>
+                                                                                <output expression="&quot;&#1041;&#1199;&#1088;&#1090;&#1075;&#1101;&#1083; &#1093;&#1086;&#1086;&#1089;&#1086;&#1085;&quot;" newline="True"/>
+                                                                            </else>
+                                                                        </if>
+                                                                    </then>
+                                                                    <else>
+                                                                        <if expression="choice == 0">
+                                                                            <then>
+                                                                                <output expression="&quot;&#1041;&#1072;&#1103;&#1088;&#1090;&#1072;&#1081;&quot;" newline="True"/>
+                                                                            </then>
+                                                                            <else>
+                                                                                <output expression="&quot;&#1041;&#1091;&#1088;&#1091;&#1091; &#1089;&#1086;&#1085;&#1075;&#1086;&#1083;&#1090;&quot;" newline="True"/>
+                                                                            </else>
+                                                                        </if>
+                                                                    </else>
+                                                                </if>
+                                                            </else>
+                                                        </if>
+                                                    </else>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </while>
+        </body>
+    </function>
+    <function name="GradeInfo" type="Real" variable="point">
+        <parameters>
+            <parameter name="onoo" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="point" type="Real" array="False" size=""/>
+            <if expression="onoo &gt;= 90">
+                <then>
+                    <assign variable="point" expression="4.0"/>
+                </then>
+                <else>
+                    <if expression="onoo &gt;= 85">
+                        <then>
+                            <assign variable="point" expression="3.5"/>
+                        </then>
+                        <else>
+                            <if expression="onoo &gt;= 80">
+                                <then>
+                                    <assign variable="point" expression="3.0"/>
+                                </then>
+                                <else>
+                                    <if expression="onoo &gt;= 75">
+                                        <then>
+                                            <assign variable="point" expression="2.5"/>
+                                        </then>
+                                        <else>
+                                            <if expression="onoo &gt;= 70">
+                                                <then>
+                                                    <assign variable="point" expression="2.0"/>
+                                                </then>
+                                                <else>
+                                                    <if expression="onoo &gt;= 60">
+                                                        <then>
+                                                            <assign variable="point" expression="1.0"/>
+                                                        </then>
+                                                        <else>
+                                                            <assign variable="point" expression="0.0"/>
+                                                        </else>
+                                                    </if>
+                                                </else>
+                                            </if>
+                                        </else>
+                                    </if>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="GradeLetter" type="String" variable="letter">
+        <parameters>
+            <parameter name="onoo" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <declare name="letter" type="String" array="False" size=""/>
+            <if expression="onoo &gt;= 90">
+                <then>
+                    <assign variable="letter" expression="&quot;A&quot;"/>
+                </then>
+                <else>
+                    <if expression="onoo &gt;= 85">
+                        <then>
+                            <assign variable="letter" expression="&quot;B+&quot;"/>
+                        </then>
+                        <else>
+                            <if expression="onoo &gt;= 80">
+                                <then>
+                                    <assign variable="letter" expression="&quot;B&quot;"/>
+                                </then>
+                                <else>
+                                    <if expression="onoo &gt;= 75">
+                                        <then>
+                                            <assign variable="letter" expression="&quot;C+&quot;"/>
+                                        </then>
+                                        <else>
+                                            <if expression="onoo &gt;= 70">
+                                                <then>
+                                                    <assign variable="letter" expression="&quot;C&quot;"/>
+                                                </then>
+                                                <else>
+                                                    <if expression="onoo &gt;= 60">
+                                                        <then>
+                                                            <assign variable="letter" expression="&quot;D&quot;"/>
+                                                        </then>
+                                                        <else>
+                                                            <assign variable="letter" expression="&quot;F&quot;"/>
+                                                        </else>
+                                                    </if>
+                                                </else>
+                                            </if>
+                                        </else>
+                                    </if>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
